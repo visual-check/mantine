@@ -1,5 +1,6 @@
 import { ActionIcon, Button, Group, Switch, Text, TextInput } from '@mantine/core';
 import { randomId } from '@mantine/hooks';
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { useForm } from '../use-form';
 import { FormBase } from './_base';
 
@@ -140,3 +141,6 @@ export function ListsUncontrolled() {
     </FormBase>
   );
 }
+
+Lists.parameters = { ...visualCheck({ disable: true }) };
+ListsUncontrolled.parameters = { ...visualCheck({ disable: true }) };

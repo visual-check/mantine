@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { useHeadroom } from './use-headroom';
 
 export default { title: 'useHeadroom' };
@@ -128,3 +129,5 @@ export function ScrollLinked() {
     </div>
   );
 }
+
+WithCallbacks.parameters = { ...visualCheck({ disable: true }) };

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { useScroller } from './use-scroller';
 
 export default { title: 'useScroller' };
@@ -122,3 +123,5 @@ export function AsyncContent() {
     </div>
   );
 }
+
+AsyncContent.parameters = { ...visualCheck({ disable: true }) };

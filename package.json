@@ -82,7 +82,9 @@
     "mcp:smoke:local": "npm run compile:mcp && yarn exec tsx scripts/build mcp-server && tsx scripts/llm/mcp-local-smoke.ts",
     "docs:build:v7": "npm run docs:docgen && cd apps/mantine.dev && npm run build:v7",
     "docs:build:v8": "npm run docs:docgen && cd apps/mantine.dev && npm run build:v8",
-    "docs:deploy:v8": "npm run docs:build:v8 && wrangler pages deploy apps/mantine.dev/out --branch master --project-name v8-mantine-docs"
+    "docs:deploy:v8": "npm run docs:build:v8 && wrangler pages deploy apps/mantine.dev/out --branch master --project-name v8-mantine-docs",
+    "visual:check": "visual-check test",
+    "visual:update": "visual-check update"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -165,6 +167,10 @@
     "@types/rimraf": "^4.0.5",
     "@types/signale": "^1",
     "@types/yargs": "^17.0.35",
+    "@visual-check/chromium": "158.0.0",
+    "@visual-check/cli": "file:./vendor/visual-check/visual-check-cli-0.2.1-local.20261203175513.tgz",
+    "@visual-check/storybook": "file:./vendor/visual-check/visual-check-storybook-0.2.1-local.20261203175513.tgz",
+    "@visual-check/storybook-addon": "file:./vendor/visual-check/visual-check-storybook-addon-0.2.1-local.20261203175513.tgz",
     "chalk": "^6.0.1",
     "csstype": "^3.2.3",
     "esbuild": "^0.28.2",

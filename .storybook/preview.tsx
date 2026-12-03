@@ -8,6 +8,25 @@ import { MantineEmotionProvider } from '@mantine/emotion';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { theme } from '../apps/mantine.dev/theme';
+import { visualCheck } from './visual-check';
+
+if (typeof navigator !== 'undefined' && navigator.userAgent.includes('StorybookTestRunner')) {
+  const RealDate = Date;
+  const offset = RealDate.UTC(2026, 0, 15, 10, 0, 0) - RealDate.now();
+  const FixedDate = function (this: unknown, ...args: any[]) {
+    if (!new.target) {
+      return new RealDate(RealDate.now() + offset).toString();
+    }
+
+    return args.length === 0
+      ? new RealDate(RealDate.now() + offset)
+      : new (RealDate as any)(...args);
+  } as unknown as DateConstructor;
+  Object.setPrototypeOf(FixedDate, RealDate);
+  FixedDate.prototype = RealDate.prototype;
+  FixedDate.now = () => RealDate.now() + offset;
+  globalThis.Date = FixedDate;
+}
 
 export const globalTypes = {
   theme: {
@@ -26,6 +45,7 @@ export const globalTypes = {
 
 const preview: Preview = {
   parameters: {
+    ...visualCheck({ wait: waitForCodeHighlight }),
     layout: 'fullscreen',
     controls: {
       matchers: {
@@ -89,14 +109,29 @@ function DirectionWrapper({ children }: { children: React.ReactNode }) {
   );
 }
 
-async function loadShiki() {
-  const { createHighlighter } = await import('shiki');
-  const shiki = await createHighlighter({
-    langs: ['tsx', 'scss', 'html', 'bash', 'json'],
-    themes: [],
-  });
+let shikiPromise: Promise<any> | undefined;
 
-  return shiki;
+function loadShiki() {
+  shikiPromise ??= import('shiki').then(({ createHighlighter }) =>
+    createHighlighter({
+      langs: ['tsx', 'scss', 'html', 'bash', 'json'],
+      themes: [],
+    })
+  );
+
+  return shikiPromise;
+}
+
+const codeHighlightSelector =
+  '[class*="mantine-CodeHighlight"], [class*="mantine-InlineCodeHighlight"]';
+
+async function waitForCodeHighlight() {
+  if (!document.querySelector(codeHighlightSelector)) {
+    return;
+  }
+
+  await loadShiki();
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
 
 const shikiAdapter = createShikiAdapter(loadShiki);

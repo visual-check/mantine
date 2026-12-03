@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { Heatmap } from './Heatmap';
 
 export default { title: 'Heatmap' };
@@ -130,3 +131,11 @@ export function WithLegendCustomLabels() {
     </div>
   );
 }
+
+Usage.parameters = { ...visualCheck({ disable: true }) };
+WithTooltip.parameters = { ...visualCheck({ disable: true }) };
+SplitMonths.parameters = { ...visualCheck({ disable: true }) };
+WithLegend.parameters = { ...visualCheck({ disable: true }) };
+MonthLabelsBottom.parameters = { ...visualCheck({ disable: true }) };
+MonthLabelsBottomWithLegend.parameters = { ...visualCheck({ disable: true }) };
+WithLegendCustomLabels.parameters = { ...visualCheck({ disable: true }) };

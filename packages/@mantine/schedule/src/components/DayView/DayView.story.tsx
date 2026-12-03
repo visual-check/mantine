@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { Button, Popover, Stack, Text, UnstyledButton } from '@mantine/core';
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { ScheduleEventData } from '../../types';
 import { DayView } from './DayView';
 
@@ -874,3 +875,5 @@ export function UnalignedEndTime() {
     </div>
   );
 }
+
+SlotLabelInterval.parameters = { ...visualCheck({ disable: true }) };

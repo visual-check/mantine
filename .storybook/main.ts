@@ -30,7 +30,7 @@ const config: StorybookConfig = {
     sidebarOnboardingChecklist: false,
   },
   stories: storiesPath,
-  addons: [],
+  addons: ['@visual-check/storybook-addon'],
   framework: {
     name: '@storybook/nextjs',
     options: {},

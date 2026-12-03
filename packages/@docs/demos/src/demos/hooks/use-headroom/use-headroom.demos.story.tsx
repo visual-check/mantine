@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { renderDemo } from '../../../render-demo';
 import * as demos from './index';
 
@@ -9,6 +10,7 @@ export const Demo_usage = {
 };
 
 export const Demo_callbacks = {
+  parameters: { ...visualCheck({ disable: true }) },
   name: '⭐ Demo: callbacks',
   render: renderDemo(demos.callbacks),
 };

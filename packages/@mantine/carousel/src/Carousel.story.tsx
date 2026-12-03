@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
 import { Box, Button } from '@mantine/core';
+import { visualCheck } from '../../../../.storybook/visual-check';
 import { Carousel } from './Carousel';
 
 export default { title: 'Carousel' };
@@ -136,3 +137,5 @@ export function PercentageHeight() {
     </div>
   );
 }
+
+AutoPlay.parameters = { ...visualCheck({ disable: true }) };
