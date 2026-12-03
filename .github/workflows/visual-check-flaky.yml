@@ -1,8 +1,12 @@
 name: Visual check flakiness
 
 # Runs the sharded check 10 times on the same commit. A story that fails in any run is flaky.
+# workflow_dispatch only works once the file is on the default branch, which a trial fork leaves alone, so a push
+# to visual-check-trial-flaky starts it too.
 on:
   workflow_dispatch:
+  push:
+    branches: [visual-check-trial-flaky]
 
 permissions:
   contents: read
