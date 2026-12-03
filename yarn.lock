@@ -7768,8 +7768,8 @@ __metadata:
 
 "@visual-check/chromium@npm:158.0.0":
   version: 158.0.0
-  resolution: "@visual-check/chromium@npm:158.0.0::__archiveUrl=http%3A%2F%2F127.0.0.1%3A55753%2F%40visual-check%2Fchromium%2F-%2Fvisual-check-chromium-158.0.0.tgz"
-  checksum: 10c0/be7803f1385d33133208423322eb9ba416ae31c0e0d0db97e3428117e745c6ef47cce55c619d514a4493b8ec03b44a99421ce92ecd57fe61acb8a0bffc8cf252
+  resolution: "@visual-check/chromium@npm:158.0.0"
+  checksum: 10c0/6a21c744debd6fbb7efea18f3f799d8a3035f41d7fc4c816e09a197523806fc3edcba80edc7c2232c5bf06ac8e86b7255200cdafca014afc3bbba1e6057ecb66
   languageName: node
   linkType: hard
 
