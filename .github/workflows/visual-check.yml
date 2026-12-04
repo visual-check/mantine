@@ -1,0 +1,38 @@
+name: Visual check
+
+on:
+  pull_request:
+  push:
+    branches: [visual-check-trial-022]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn exec storybook build --output-dir "$RUNNER_TEMP/storybook-static"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: ${{ runner.temp }}/storybook-static
+
+  visual-check:
+    needs: build
+    uses: visual-check/action/.github/workflows/test.yml@v1
+    with:
+      shards: 6
+      artifact: storybook-static
+      setup: |
+        corepack enable
+        yarn install --immutable
+        npx -y http-server@14.1.1 "$RUNNER_TEMP/storybook-static" -p 2356 -a 127.0.0.1 --silent &
+        npx -y wait-on@8.0.3 tcp:127.0.0.1:2356

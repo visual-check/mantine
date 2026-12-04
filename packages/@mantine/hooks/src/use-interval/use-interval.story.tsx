@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { useInterval } from './use-interval';
 
 export default { title: 'useInterval' };
@@ -55,3 +56,6 @@ export function AutoInvoke() {
     </div>
   );
 }
+
+Usage.parameters = { ...visualCheck({ disable: true }) };
+AutoInvoke.parameters = { ...visualCheck({ disable: true }) };

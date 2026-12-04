@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { renderDemo } from '../../render-demo';
 import * as demos from './index';
 
@@ -34,6 +35,7 @@ export const Demo_breakpoints = {
 };
 
 export const Demo_autoplay = {
+  parameters: { ...visualCheck({ disable: true }) },
   name: '⭐ Demo: autoplay',
   render: renderDemo(demos.autoplay),
 };

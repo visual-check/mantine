@@ -1,0 +1,45 @@
+name: Visual check flakiness
+
+# Runs the sharded check 10 times on the same commit. A story that fails in any run is flaky.
+# workflow_dispatch only works once the file is on the default branch, which a trial fork leaves alone, so a push
+# to visual-check-trial-022-flaky starts it too.
+on:
+  workflow_dispatch:
+  push:
+    branches: [visual-check-trial-022-flaky]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn exec storybook build --output-dir "$RUNNER_TEMP/storybook-static"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: ${{ runner.temp }}/storybook-static
+
+  run:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    uses: visual-check/action/.github/workflows/test.yml@feat/artifact-suffix
+    with:
+      shards: 6
+      artifact: storybook-static
+      setup: |
+        corepack enable
+        yarn install --immutable
+        npx -y http-server@14.1.1 "$RUNNER_TEMP/storybook-static" -p 2356 -a 127.0.0.1 --silent &
+        npx -y wait-on@8.0.3 tcp:127.0.0.1:2356
+      artifact-suffix: run-${{ matrix.run }}

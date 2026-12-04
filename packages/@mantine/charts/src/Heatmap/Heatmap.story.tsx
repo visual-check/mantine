@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { Heatmap } from './Heatmap';
 
 export default { title: 'Heatmap' };
@@ -130,3 +131,5 @@ export function WithLegendCustomLabels() {
     </div>
   );
 }
+
+WithTooltip.parameters = { ...visualCheck({ allowOverflow: true }) };
